@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISMINGIZ — Portfolio</title>
+<meta name="description" content="Veb-dasturchi va futbol video editor. Loyihalar, ko'nikmalar va aloqa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --turf:#0d3b2c; --turf-2:#114936; --chalk:#f4f1e8; --chalk-dim:#b9c8bd;
+  --yellow:#f6d424; --red:#e5383b; --line:rgba(244,241,232,.35);
+  --display:Anton,Impact,"Arial Narrow",sans-serif; --body:Manrope,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--turf);color:var(--chalk);font-family:var(--body);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* Navigatsiya */
+nav{position:sticky;top:0;z-index:10;background:rgba(13,59,44,.94);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-family:var(--display);font-size:22px;letter-spacing:1px;text-decoration:none}
+nav ul{display:flex;gap:24px;list-style:none}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}
+nav ul a:hover{border-color:var(--yellow)}
+
+/* Hero: maydon chiziqlari */
+.hero{position:relative;overflow:hidden;padding:96px 0 112px;border-bottom:2px solid var(--line);
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) calc(50% + 1px),transparent calc(50% + 1px)),
+    repeating-linear-gradient(90deg,var(--turf) 0 90px,var(--turf-2) 90px 180px)}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;max-width:90vw;max-height:90vw;
+  transform:translate(-50%,-50%);border:2px solid var(--line);border-radius:50%}
+.hero .wrap{position:relative;text-align:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,13vw,150px);line-height:.95;text-transform:uppercase;letter-spacing:1px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.hero p.role{margin:20px auto 0;max-width:34ch;font-size:clamp(18px,2.6vw,24px);font-weight:600}
+.hero p.role b{background:var(--yellow);color:#17210f;padding:0 8px}
+.cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;font-weight:800;text-decoration:none;border:2px solid var(--chalk);border-radius:4px}
+.btn.fill{background:var(--chalk);color:var(--turf)}
+.btn.fill:hover{background:var(--yellow);border-color:var(--yellow)}
+.btn.line:hover{background:rgba(244,241,232,.12)}
+
+/* Bo'limlar */
+section{padding:84px 0;border-bottom:2px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,6vw,60px);text-transform:uppercase;line-height:1;margin-bottom:12px}
+.lead{color:var(--chalk-dim);max-width:56ch;margin-bottom:44px}
+
+/* Haqimda */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.about p+p{margin-top:16px}
+.stats{display:grid;gap:14px}
+.stat{border:2px solid var(--line);padding:18px 20px;border-radius:6px;background:rgba(0,0,0,.14)}
+.stat strong{display:block;font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:1px;color:var(--yellow)}
+.stat span{color:var(--chalk-dim);font-size:15px}
+
+/* Loyihalar */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.card{position:relative;background:var(--chalk);color:#14221b;border-radius:6px;padding:28px 26px 26px;display:flex;flex-direction:column;gap:12px}
+.card::after{content:"";position:absolute;top:0;right:22px;width:22px;height:30px;background:var(--yellow);border-radius:0 0 3px 3px}
+.card.red::after{background:var(--red)}
+.card .tag{font-weight:800;font-size:14px;color:#3d5a4a}
+.card h3{font-family:var(--display);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.05}
+.card p{color:#2c4639;font-size:16px}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card li{border:1.5px solid #14221b;border-radius:30px;padding:2px 12px;font-size:13px;font-weight:600}
+.card a.go{margin-top:auto;font-weight:800;color:#0d3b2c;text-decoration-thickness:2px;text-underline-offset:4px}
+.card a.go:hover{color:var(--red)}
+.card.soon{background:transparent;color:var(--chalk);border:2px dashed var(--line)}
+.card.soon::after{display:none}
+.card.soon p{color:var(--chalk-dim)}
+
+/* Ko'nikmalar */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.skill{border:2px solid var(--line);border-radius:6px;padding:20px}
+.skill h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.bar{height:10px;border-radius:5px;background:rgba(0,0,0,.28);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow)}
+.skill small{display:block;margin-top:8px;color:var(--chalk-dim)}
+
+/* Aloqa */
+.contact{text-align:center}
+.contact .lead{margin-left:auto;margin-right:auto}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:28px 0;text-align:center;color:var(--chalk-dim);font-size:14px}
+
+@media (max-width:760px){
+  nav ul{gap:14px}
+  nav ul a{font-size:14px}
+  .about{grid-template-columns:1fr;gap:32px}
+  .hero{padding:72px 0 88px}
+  section{padding:64px 0}
+}
+@media (max-width:480px){.brand{display:none}nav .wrap{justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Asosiy menyu">
+  <div class="wrap">
+    <a class="brand" href="#top">Muhammadjon</a>
+    <ul>
+      <li><a href="#haqimda">Haqimda</a></li>
+      <li><a href="#loyihalar">Loyihalar</a></li>
+      <li><a href="#konikmalar">Ko'nikmalar</a></li>
+      <li><a href="#aloqa">Aloqa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Muhammadjon<br>Raxmonaliyev</h1>
+    <p class="role">Veb-sahifalar yasayman va <b>futbol videolari</b> montaj qilaman</p>
+    <div class="cta">
+      <a class="btn fill" href="#loyihalar">Loyihalarni ko'rish</a>
+      <a class="btn line" href="#aloqa">Bog'lanish</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="haqimda">
+    <div class="wrap about">
+      <div>
+        <h2>Haqimda</h2>
+        <p>Men O'zbekistondan veb-dasturlash va video montaj bilan shug'ullanaman. HTML va CSS'da toza, tez ochiladigan sahifalar yasashni yaxshi ko'raman.</p>
+        <p>Bo'sh vaqtimda futbol edit videolari tayyorlayman: mashhur o'yinlar, «nima bo'lardi» mavzulari va O'zbekiston jamoasi haqida vertikal videolar. Ularni o'z YouTube kanalimda joylayman.</p>
+        <p>Maqsadim: o'rganishni to'xtatmay, har oy bitta yangi loyiha qilish.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>HTML + CSS</strong><span>asosiy yo'nalishim</span></div>
+        <div class="stat"><strong>9:16</strong><span>vertikal edit videolar</span></div>
+        <div class="stat"><strong>GitHub Pages</strong><span>o'z domenimda joylangan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loyihalar">
+    <div class="wrap">
+      <h2>Loyihalar</h2>
+      <p class="lead">Hozircha qilgan asosiy ishlarim. Yangilari qo'shilib boradi.</p>
+      <div class="projects">
+
+        <article class="card">
+          <span class="tag">Veb-sayt</span>
+          <h3>YouTube — HTML va CSS</h3>
+          <p>YouTube bosh sahifasining nusxasi: yon panel, toifalar, video to'ri, qorong'i rejim. Bitta fayl, JavaScript yo'q.</p>
+          <ul><li>HTML5</li><li>CSS Grid</li><li>Responsive</li></ul>
+          <a class="go" href="https://yutube.uz">Saytni ochish</a>
+        </article>
+
+        <article class="card red">
+          <span class="tag">Video</span>
+          <h3>Football Edits</h3>
+          <p>Futbol haqidagi qisqa vertikal videolar: Ronaldo, Pedri, Argentina–Fransiya finali va O'zbekiston orzulari.</p>
+          <ul><li>Montaj</li><li>Shorts</li><li>Effektlar</li></ul>
+          <a class="go" href="https://youtube.com/@football_edits">Kanalni ko'rish</a>
+        </article>
+
+        <article class="card soon">
+          <span class="tag">Tez orada</span>
+          <h3>Keyingi loyiha</h3>
+          <p>Video ijro sahifasi va JavaScript bilan jonli qidiruv ustida ishlashni rejalashtiryapman.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="konikmalar">
+    <div class="wrap">
+      <h2>Ko'nikmalar</h2>
+      <p class="lead">Hozirgi darajam. Ulardan bir qismi hali o'sishda.</p>
+      <div class="skills">
+        <div class="skill"><h3>HTML</h3><div class="bar"><i style="width:80%"></i></div><small>Semantik tuzilma</small></div>
+        <div class="skill"><h3>CSS</h3><div class="bar"><i style="width:75%"></i></div><small>Grid, Flexbox, moslashuvchanlik</small></div>
+        <div class="skill"><h3>Git va GitHub</h3><div class="bar"><i style="width:55%"></i></div><small>Pages bilan joylash</small></div>
+        <div class="skill"><h3>Video montaj</h3><div class="bar"><i style="width:70%"></i></div><small>Vertikal edit, ritm, ovoz</small></div>
+        <div class="skill"><h3>JavaScript</h3><div class="bar"><i style="width:20%"></i></div><small>O'rganyapman</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aloqa" class="contact">
+    <div class="wrap">
+      <h2>Bog'lanish</h2>
+      <p class="lead">Loyiha yoki hamkorlik bo'yicha taklifingiz bo'lsa, yozing.</p>
+      <div class="links">
+        <a class="btn fill" href="https://t.me/TELEGRAM_NOMI">Telegram</a>
+        <a class="btn line" href="https://github.com/ryanisking">GitHub</a>
+        <a class="btn line" href="https://youtube.com/@football_edits">YouTube</a>
+        <a class="btn line" href="https://instagram.com/INSTAGRAM_NOMI">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ISMINGIZ. Barcha huquqlar himoyalangan.</footer>
+
+</body>
+</html>
